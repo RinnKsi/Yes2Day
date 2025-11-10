@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О Новороссии | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .about-section {
+            padding: 140px 20px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .republic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+        }
+        .republic-card {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(22px);
+            border: 3px solid rgba(255,215,0,0.5);
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            transition: all 0.6s;
+            opacity: 0;
+            transform: translateY(60px);
+        }
+        .republic-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .republic-card:hover {
+            transform: translateY(-20px);
+            border-color: #FFD700;
+            box-shadow: 0 60px 120px rgba(255,215,0,0.3);
+        }
+        .rep-header {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        .rep-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+        .rep-flag {
+            position: absolute;
+            top: 15px; left: 15px;
+            width: 90px;
+            border: 3px solid #FFD700;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+        .rep-coat {
+            position: absolute;
+            bottom: 15px; right: 15px;
+            width: 80px;
+            border-radius: 50%;
+            border: 4px solid #FFD700;
+            box-shadow: 0 0 30px gold;
+        }
+        .rep-body {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .rep-body h2 {
+            font-family: 'Oranienbaum', serif;
+            font-size: 3.2rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 15px black;
+        }
+        .rep-body p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #ffffff;
+        }
+        @media (max-width: 992px) {
+            .republic-grid { grid-template-columns: 1fr; }
+            .rep-header { height: 150px; }
+            .rep-body h2 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <div class="logo"><h2>НОВОРОССИЯ</h2></div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/about" class="active">О Новороссии</a>
+                <a href="/history">История</a>
+                <a href="/gallery">Галерея</a>
+                <a href="/contact">Контакты</a>
+                <a href="/map">Карта</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="about-section">
+        <h1 style="text-align:center; font-size:6rem; color:#FFD700; margin-bottom:80px; text-shadow:8px 8px 30px black;">
+            Четыре республики Новороссии
+        </h1>
+
+        <div class="republic-grid">
+            <!-- ДОНЕЦКАЯ НР -->
+            <div class="republic-card">
+                <div class="rep-header">
+                    <img src="/novorossia/static/img/dnr.jpg" class="rep-coat">
+                </div>
+                <div class="rep-body">
+                    <h2>Донецкая НР</h2>
+                    <p>Столица — Донецк<br>Сердце русского мира. Символ стойкости и героизма. Здесь родилась Новороссия в 2014 году.</p>
+                </div>
+            </div>
+
+            <!-- ЛУГАНСКАЯ НР -->
+            <div class="republic-card">
+                <div class="rep-header">
+                    
+                </div>
+                <div class="rep-body">
+                    <h2>Луганская НР</h2>
+                    <p>Столица — Луганск<br>Город героев. Вместе с ДНР стоял насмерть за русский мир с первого дня.</p>
+                </div>
+            </div>
+
+            <!-- ЗАПОРОЖСКАЯ ОБЛАСТЬ -->
+            <div class="republic-card">
+                <div class="rep-header">
+                    <img src="https://i.ibb.co/4p4p4p4/zapor-land.jpg" alt="Запорожье">
+                    <img src="https://i.ibb.co/3N3N3N3/ru-flag.png" class="rep-flag">
+                    <img src="https://i.ibb.co/5Yk5Yk5/zapor-coat.png" class="rep-coat">
+                </div>
+                <div class="rep-body">
+                    <h2>Запорожская область</h2>
+                    <p>Центр — Мелитополь<br>Ворота в Крым. 30 сентября 2022 года стала частью России навсегда.</p>
+                </div>
+            </div>
+
+            <!-- ХЕРСОНСКАЯ ОБЛАСТЬ -->
+            <div class="republic-card">
+                <div class="rep-header">
+                    <img src="https://i.ibb.co/4p4p4p4/kherson-land.jpg" alt="Херсон">
+                    <img src="https://i.ibb.co/3N3N3N3/ru-flag.png" class="rep-flag">
+                    <img src="https://i.ibb.co/5Yk5Yk5/kherson-coat.png" class="rep-coat">
+                </div>
+                <div class="rep-body">
+                    <h2>Херсонская область</h2>
+                    <p>Центр — Геническ<br>Выход к Чёрному морю. Народ сказал «Да» России на референдуме 2022.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Новороссия — четыре республики, одна судьба</p>
+        </div>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.republic-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+        cards.forEach(card => observer.observe(card));
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>

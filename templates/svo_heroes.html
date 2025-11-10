@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Герои СВО | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .svo-section {
+            padding: 120px 20px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .main-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://i.ibb.co/5Yk5Yk5/zakharchenko-big.jpg') center/cover no-repeat;
+            height: 80vh;
+            min-height: 600px;
+            border-radius: 50px;
+            margin-bottom: 80px;
+            position: relative;
+            box-shadow: 0 50px 120px rgba(255,215,0,0.4);
+            border: 5px solid #FFD700;
+            overflow: hidden;
+        }
+        .main-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(139,0,0,0.7) 100%);
+        }
+        .main-hero-content {
+            position: absolute;
+            bottom: 60px;
+            left: 60px;
+            color: white;
+            z-index: 2;
+        }
+        .main-hero-content h1 {
+            font-family: 'Oranienbaum', serif;
+            font-size: 7rem;
+            color: #FFD700;
+            text-shadow: 8px 8px 30px black;
+            margin: 0 0 20px 0;
+        }
+        .main-hero-content p {
+            font-size: 2rem;
+            max-width: 700px;
+            line-height: 1.6;
+            text-shadow: 3px 3px 10px black;
+        }
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+        .hero-card {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(25px);
+            border: 3px solid rgba(255,215,0,0.6);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+            transition: all 0.7s;
+            opacity: 0;
+            transform: translateY(80px);
+        }
+        .hero-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-card:hover {
+            transform: translateY(-30px);
+            border-color: #FFD700;
+            box-shadow: 0 70px 140px rgba(255,215,0,0.5);
+        }
+        .hero-img {
+            height: 320px;
+            overflow: hidden;
+        }
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .hero-card:hover .hero-img img {
+            transform: scale(1.15);
+        }
+        .hero-body {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .hero-body h3 {
+            font-size: 2.2rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-body p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #fff;
+        }
+        .btn-map {
+            display: block;
+            margin: 100px auto 0;
+            padding: 22px 70px;
+            background: linear-gradient(45deg, #8B0000, #FFD700);
+            color: white;
+            font-weight: 800;
+            font-size: 1.6rem;
+            text-align: center;
+            max-width: 550px;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 25px 60px rgba(255,215,0,0.6);
+            transition: 0.5s;
+        }
+        .btn-map:hover {
+            transform: scale(1.08);
+            box-shadow: 0 40px 90px rgba(255,215,0,0.8);
+        }
+        @media (max-width: 992px) {
+            .heroes-grid { grid-template-columns: 1fr 1fr; }
+            .main-hero h1 { font-size: 5rem; }
+        }
+        @media (max-width: 600px) {
+            .heroes-grid { grid-template-columns: 1fr; }
+            .main-hero { height: 60vh; }
+            .main-hero-content { left: 30px; bottom: 40px; }
+            .main-hero h1 { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <div class="logo"><h2>НОВОРОССИЯ</h2></div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/about">О Новороссии</a>
+                <a href="/history">Герои 2014–2018</a>
+                <a href="/svo-heroes" class="active">Герои СВО</a>
+                <a href="/gallery">Галерея</a>
+                <a href="/contact">Контакты</a>
+                <a href="/map">Карта</a>
+                <a href="/monument">Памятники</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="svo-section">
+        <!-- ГЛАВНЫЙ БЛОК — ЗАХАРЧЕНКО -->
+        <div class="main-hero">
+            <div class="main-hero-content">
+                <h1>Александр Захарченко</h1>
+                <p>Первый глава ДНР · Народный лидер · Герой, отдавший жизнь за Новороссию<br>1976–2018 · Вечная память</p>
+            </div>
+        </div>
+
+        <div class="heroes-grid">
+            <!-- Остальные герои СВО -->
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="https://i.ibb.co/4p4p4p4/vladlen-tatarsky.jpg" alt="Владлен Татарский">
+                </div>
+                <div class="hero-body">
+                    <h3>Владлен Татарский</h3>
+                    <p>Военкор · Писатель · Голос правды<br>1982–2023</p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="https://i.ibb.co/3N3N3N3/darya-dugina.jpg" alt="Дарья Дугина">
+                </div>
+                <div class="hero-body">
+                    <h3>Дарья Дугина</h3>
+                    <p>Журналист · Философ · Дочь Александра Дугина<br>1992–2022</p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="https://i.ibb.co/5Yk5Yk5/roman-filippov.jpg" alt="Роман Филипов">
+                </div>
+                <div class="hero-body">
+                    <h3>Роман Филипов</h3>
+                    <p>Лётчик · Герой России · Подвиг в Сирии<br>1984–2018</p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="https://i.ibb.co/4p4p4p4/magomed-nurbagandov.jpg" alt="Магомед Нурбагандов">
+                </div>
+                <div class="hero-body">
+                    <h3>Магомед Нурбагандов</h3>
+                    <p>Полицейский · «Работайте, братья!»<br>1985–2016</p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="https://i.ibb.co/3N3N3N3/oleg-pekarsky.jpg" alt="Олег Пекарский">
+                </div>
+                <div class="hero-body">
+                    <h3>Олег Пекарский</h3>
+                    <p>Командир «Призрака» · Защитник Донбасса<br>1978–2023</p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="https://i.ibb.co/5Yk5Yk5/artem-zhoga.jpg" alt="Артём Жога">
+                </div>
+                <div class="hero-body">
+                    <h3>Артём Жога</h3>
+                    <p>Комбат «Спарта» · Герой России<br>1995–2022</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="/map" class="btn-map">Открыть карту героев СВО</a>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Герои СВО — вечная слава</p>
+        </div>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.hero-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+        cards.forEach(card => observer.observe(card));
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>

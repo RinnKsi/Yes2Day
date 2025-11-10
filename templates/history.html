@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Герои СВО | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/heroes.css') }}">
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <h2>НОВОРОССИЯ</h2>
+            </div>
+            <nav>
+                <a href="/" class="active">Главная</a>
+                <a href="/about">О Новороссии</a>
+                <a href="/history">История</a>
+                <a href="/gallery">Галерея</a>
+                <a href="/contact">Контакты</a>
+                <a href="/map">Карта</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="svo-section">
+        <!-- ГЛАВНЫЙ БЛОК — ЗАХАРЧЕНКО -->
+        <div class="main-hero">
+            <div class="main-hero-content">
+                 <h4>Александр Захарченко</h4> <p>Первый глава ДНР · Народный лидер <br>1976–2018 · Вечная память</p>
+            </div>
+        </div>
+        <div class="heroes-grid">
+           
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="{{ url_for('static', filename='img/dugina.jpg') }}" alt="Дарья Дугина">
+                </div>
+                <div class="hero-body">
+                    <h3>Дарья Дугина</h3>
+                    <p>Журналист · Философ · Дочь Александра Дугина<br>1992–2022</p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="{{ url_for('static', filename='img/filippov.jpg') }}" alt="Роман Филипов">
+                </div>
+                <div class="hero-body">
+                    <h3>Роман Филипов</h3>
+                    <p>Лётчик · Герой России · Подвиг в Сирии<br>1984–2018</p>
+                </div>
+            </div>
+
+            <!-- Добавляй сколько угодно — просто копируй блок -->
+            <div class="hero-card">
+                <div class="hero-img">
+                    <img src="{{ url_for('static', filename='img/zhoga.jpg') }}" alt="Артём Жога">
+                </div>
+                <div class="hero-body">
+                    <h3>Артём Жога</h3>
+                    <p>Комбат «Спарта» · Герой России<br>1995–2022</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="/map" class="btn-map">Открыть карту героев СВО</a>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Герои СВО — вечная слава</p>
+        </div>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.hero-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.2 });
+        cards.forEach(card => observer.observe(card));
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>

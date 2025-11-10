@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новороссия 2025 | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+    <style>
+        html, body, #map { height: 100%; margin: 0; padding: 0; }
+        .yandex-star {
+            width: 50px !important; height: 50px !important;
+            background: url('https://i.ibb.co/5Yk5Yk5/gold-star.png') center/contain no-repeat;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .ymaps-popup {
+            background: rgba(0,0,0,0.9) !important;
+            border: 3px solid #FFD700 !important;
+            border-radius: 20px !important;
+            padding: 15px !important;
+            color: white !important;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .ymaps-popup h3 {
+            color: #FFD700;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+        .ymaps-popup img {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #FFD700;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <div class="logo"><h2>НОВОРОССИЯ</h2></div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/about">О Новороссии</a>
+                <a href="/history">История</a>
+                <a href="/gallery">Галерея</a>
+                <a href="/map" class="active">Карта</a>
+                <a href="/contact">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <div id="map"></div>
+
+    <footer style="position:fixed; bottom:0; width:100%; background:rgba(0,0,0,0.9); z-index:1000; padding:15px 0;">
+        <div class="container">
+            <p style="margin:0; color:#FFD700;">© 2025 Yes2Day | Новороссия — часть России</p>
+        </div>
+    </footer>
+
+    <script>
+        ymaps.ready(init);
+        function init() {
+            const map = new ymaps.Map('map', {
+                center: [47.7, 36.8],
+                zoom: 7,
+                controls: ['zoomControl', 'fullscreenControl']
+            }, {
+                restrictMapArea: [[44.0, 31.0], [50.0, 40.0]]
+            });
+
+            // Окрашиваем Новороссию в цвета РФ
+            const novorossiaPolygon = new ymaps.Polygon([
+                [
+                    [34.00,47.80],[35.00,48.50],[36.50,48.80],[38.00,48.50],
+                    [39.00,48.00],[39.50,47.50],[39.00,47.00],[38.00,46.50],
+                    [37.00,46.20],[36.00,46.00],[35.00,46.20],[34.00,46.80],
+                    [34.00,47.80]
+                ]
+            ], {
+                hintContent: "Новороссия — часть Российской Федерации"
+            }, {
+                fillColor: '#8B0000',
+                fillOpacity: 0.35,
+                strokeColor: '#FFD700',
+                strokeWidth: 8,
+                strokeOpacity: 0.9
+            });
+            map.geoObjects.add(novorossiaPolygon);
+
+            // Исторические места и города
+            const places = [
+                {name: "Донецк", coords: [48.0159,37.8028], photo: "https://i.ibb.co/4p4p4p4/donetsk.jpg", desc: "Столица ДНР · Сердце Новороссии"},
+                {name: "Луганск", coords: [48.5740,39.3078], photo: "https://i.ibb.co/3N3N3N3/lugansk.jpg", desc: "Столица ЛНР · Город героев"},
+                {name: "Саур-Могила", coords: [47.9436,38.7172], photo: "https://i.ibb.co/5Yk5Yk5/saur-mogila.jpg", desc: "Священная высота · Победа 1943 и 2014"},
+                {name: "Аллея Ангелов", coords: [48.0085,37.8042], photo: "https://i.ibb.co/4p4p4p4/alley-angels.jpg", desc: "Память о детях Донбасса"},
+                {name: "Мариуполь", coords: [47.0975,37.5478], photo: "https://i.ibb.co/5Yk5Yk5/mariupol.jpg", desc: "Освобождён в 2022 · Азовское море"},
+                {name: "Херсон", coords: [46.6558,32.6178], photo: "https://i.ibb.co/3N3N3N3/kherson.jpg", desc: "Город у Днепра · Россия с 2022"},
+                {name: "Мелитополь", coords: [46.8489,35.3676], photo: "https://i.ibb.co/4p4p4p4/melitopol.jpg", desc: "Ворота в Крым"},
+                {name: "Памятник Защитникам", coords: [48.0201,37.7850], photo: "https://i.ibb.co/3N3N3N3/defenders.jpg", desc: "Донецк · Вечная слава героям"}
+            ];
+
+            places.forEach(place => {
+                const placemark = new ymaps.Placemark(place.coords, {
+                    hintContent: place.name,
+                    balloonContent: `
+                        <h3>${place.name}</h3>
+                        <img src="${place.photo}" alt="${place.name}">
+                        <p>${place.desc}</p>
+                    `
+                }, {
+                    iconLayout: 'default#image',
+                    iconImageHref: 'https://i.ibb.co/5Yk5Yk5/gold-star.png',
+                    iconImageSize: [50, 50],
+                    iconImageOffset: [-25, -50]
+                });
+                map.geoObjects.add(placemark);
+            });
+
+            // Автофокус
+            map.setBounds(map.geoObjects.getBounds(), {zoomMargin: 30});
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новороссия 2025 | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .info-section {
+            padding: 100px 20px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .info-block {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,215,0,0.4);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease-out;
+        }
+        .info-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .info-block h2 {
+            font-family: 'Oranienbaum', serif;
+            font-size: 3.8rem;
+            color: linear-gradient(45deg, #ffffff, #0c24df,#ff0404 );;
+            
+            text-shadow: 5px 5px 20px rgba(0, 0, 0, 0.953);
+            text-align: center;
+        }
+        .info-block p {
+            font-size: 1.35rem;
+            line-height: 2;
+            color: linear-gradient(45deg, #ffffff, #0c24df,#ff0404 );
+            
+        }
+        .info-block ul {
+            text-align: left;
+            
+            font-size: 1.25rem;
+            line-height: 2.1;
+            max-width: 100%;
+        }
+        .info-block li {
+            
+            padding-left: 5px;
+        }
+        .info-block li::marker {
+            color: linear-gradient(45deg, #ffffff, #0c24df,#ff0404 );
+            font-size: 1.4em;
+        }
+        /* Адаптив — на телефоне блоки друг под другом */
+        @media (max-width: 992px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .info-block h2 { font-size: 3.2rem; }
+            .info-block { padding: 40px 25px; }
+        }
+        h2{
+            color:  #ffd82c ;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <h2>НОВОРОССИЯ</h2>
+            </div>
+            <nav>
+                <a href="/" class="active">Главная</a>
+                <a href="/about">О Новороссии</a>
+                <a href="/history">История</a>
+                <a href="/gallery">Галерея</a>
+                <a href="/contact">Контакты</a>
+                <a href="/map">Карта</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ГЕРОЙ -->
+    <main>
+        <div class="hero">
+            <h1>НОВОРОССИЯ</h1>
+            <p>Земля героев. Наследие для нового поколения.</p>
+            <p style="margin-top: 40px; font-size: 1.5em;">Команда <b>Yes2Day</b> | 10.11.2025</p>
+            <a href="/map" class="btn">Открыть карту Новороссии</a>
+        </div>
+    </main>
+
+    <!-- ДВА БЛОКА РЯДОМ -->
+    <section class="info-section">
+        <div class="info-grid">
+            <!-- БЛОК 1: ЦЕЛИ -->
+            <div class="info-block">
+                <h2>Цели проекта</h2>
+                <p>Мы — команда <strong>Yes2Day</strong> — создали этот сайт, чтобы сохранить правду о Новороссии для нового поколения.</p>
+                <ul>
+                    <li>Показать связь региона с Россией с 1764 года</li>
+                    <li>Рассказать о героизме жителей в 2014–2025</li>
+                    <li>Создать интерактивную карту святынь</li>
+                    <li>Сохранить память о детях и героях</li>
+                    <li>Вдохновить молодёжь гордиться своей землёй</li>
+                </ul>
+                <p style="text-align:center; font-weight:700; margin-top:20px;">
+                    Новороссия — это люди. Это история. Это будущее.
+                </p>
+            </div>
+
+            <!-- БЛОК 2: АКТУАЛЬНОСТЬ -->
+            <div class="info-block">
+                <h2>Актуальность 2025</h2>
+                <p>Сегодня Новороссия — это:</p>
+                <ul>
+                    <li>4 новых субъекта Российской Федерации</li>
+                    <li>Миллионы людей, вернувшихся к родным корням</li>
+                    <li>Тысячи восстановленных школ и заводов</li>
+                    <li>Рост экономики в 2–3 раза за 3 года</li>
+                    <li>Молодёжь, которая говорит: «Мы — Россия!»</li>
+                </ul>
+                <p style="text-align:center; font-weight:700; margin-top:20px;">
+                    Пока мы помним — Новороссия живёт вечно.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Новороссия — живая история</p>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация при скролле
+        const blocks = document.querySelectorAll('.info-block');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        blocks.forEach(block => observer.observe(block));
+
+        // Шапка при скролле
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
